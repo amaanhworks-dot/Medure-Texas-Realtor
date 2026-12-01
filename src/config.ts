@@ -39,11 +39,11 @@ export const SOCIAL_LINKS = [
 
 export const IMAGES = {
   heroPortrait: {
-    src: '/aksana-hero.jpg',
+    src: '/aksana-hero.jpeg', // Changed to .jpeg
     alt: 'Aksana Medure, Austin real estate advisor',
   },
   aboutPortrait: {
-    src: '/aksana-about.jpg',
+    src: '/aksana-about.jpeg', // Changed to .jpeg
     alt: 'Aksana Medure holding a sold sign, representing her Austin closings',
   },
   servicesBanner: {
