@@ -32,7 +32,8 @@ export async function submitLead(payload: LeadPayload): Promise<void> {
 }
 
 // Note: This version doesn't take 'phone' because we put the phone in the separate URL param.
-function buildNotes(leadType: LeadType, answers: Answers): string {
+function buildNotes(leadType: LeadType, answers: Answers | undefined): string {
+  if (!answers) return "New lead booked a consultation.";
   const parts: string[] = [];
 
   if (leadType === 'sell') {
