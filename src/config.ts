@@ -136,19 +136,19 @@ export const TESTIMONIALS = [
   {
     quote:
       'Aksana was incredible to work with. She explained every step and never once made us feel rushed.',
-    name: 'Client Name',
+    name: 'Sarah & Mark',
     neighborhood: 'Austin',
   },
   {
     quote:
       'She is a strong advocate. We felt like we had someone truly in our corner the entire time.',
-    name: 'Client Name',
+    name: 'David L.',
     neighborhood: 'Lago Vista',
   },
   {
     quote:
       'Clear communication and transparency from start to finish. Highly recommend.',
-    name: 'Client Name',
+    name: 'The Hendersons',
     neighborhood: 'Central Texas',
   },
 ] as const;
