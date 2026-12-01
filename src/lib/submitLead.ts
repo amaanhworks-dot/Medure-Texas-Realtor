@@ -31,10 +31,32 @@ export async function submitLead(payload: LeadPayload): Promise<void> {
   ]);
 }
 
-export function getBookingRedirect(name: string, email: string): string | null {
+export function getBookingRedirect(
+  name: string,
+  email: string,
+  leadType: LeadType,
+  answers: Answers,
+  phone: string,
+): string | null {
   if (!BOOKING_URL) return null;
+  
   const url = new URL(BOOKING_URL);
+  
+  // 1. Build the notes string
+  const notes = buildNotes(leadType, answers);
+  
+  // 2. Set the params EXACTLY as the manual test did
   url.searchParams.set('name', name);
   url.searchParams.set('email', email);
+  
+  // Strip the + sign from the phone just in case
+  const cleanPhone = phone.replace('+', '');
+  url.searchParams.set('attendeePhoneNumber', cleanPhone);
+  
+  url.searchParams.set('notes', notes);
+
+  // 3. THE MAGIC: Log the final URL to the console
+  console.log("GENERATED BOOKING URL:", url.toString());
+
   return url.toString();
 }
