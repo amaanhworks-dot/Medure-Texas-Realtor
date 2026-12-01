@@ -128,6 +128,16 @@ export function LeadForm() {
       email: contact.email.trim(),
       phone: contact.phone.trim(),
     };
+
+    // Pass the raw answers directly to avoid undefined bugs
+    const bookingUrl = getBookingRedirect(
+      `${details.firstName} ${details.lastName}`,
+      details.email,
+      leadType,
+      answers,
+      details.phone,
+    );
+
     await submitLead({
       leadType,
       answers: cleanAnswers(answers),
@@ -135,19 +145,12 @@ export function LeadForm() {
       submittedAt: new Date().toISOString(),
     });
 
-    const bookingUrl = getBookingRedirect(
-      `${details.firstName} ${details.lastName}`,
-      details.email,
-      leadType,
-      answers, // <--- REMOVED cleanAnswers() here. Pass the raw state directly.
-      details.phone,
-    );
-
     if (bookingUrl) {
       window.location.assign(bookingUrl);
       return;
     }
     navigate('/confirmed');
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -277,5 +280,4 @@ export function LeadForm() {
       </form>
     </div>
   );
-}
 }
