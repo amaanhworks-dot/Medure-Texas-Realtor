@@ -31,9 +31,10 @@ export async function submitLead(payload: LeadPayload): Promise<void> {
   ]);
 }
 
-// Note: This version doesn't take 'phone' because we put the phone in the separate URL param.
+// SAFE VERSION: Handles undefined answers without crashing.
 function buildNotes(leadType: LeadType, answers: Answers | undefined): string {
   if (!answers) return "New lead booked a consultation.";
+  
   const parts: string[] = [];
 
   if (leadType === 'sell') {
@@ -68,21 +69,16 @@ export function getBookingRedirect(
   
   const url = new URL(BOOKING_URL);
   
-  // 1. Build the notes string
   const notes = buildNotes(leadType, answers);
   
-  // 2. Set the params EXACTLY as the manual test did
-  url.searchParams.set('name', name);
-  url.searchParams.set('email', email);
+  url.searchParams.set('name', String(name));
+  url.searchParams.set('email', String(email));
   
-  // Strip the + sign from the phone just in case
-  const cleanPhone = phone.replace('+', '');
-  url.searchParams.set('attendeePhoneNumber', cleanPhone);
+  // Clean phone number safely
+  const safePhone = phone ? String(phone).replace('+', '') : '';
+  url.searchParams.set('attendeePhoneNumber', safePhone);
   
-  url.searchParams.set('notes', notes);
-
-  // 3. THE MAGIC: Log the final URL to the console
-  console.log("GENERATED BOOKING URL:", url.toString());
+  url.searchParams.set('notes', String(notes));
 
   return url.toString();
 }
